@@ -1,0 +1,29 @@
+:root{
+    --bg: #e1e3e4;
+    
+}
+*{
+    font-family: bahnschrift;
+}
+.container-fluid{
+    background-image: url("Assets/img/bgSignUp.jfif");
+    backdrop-filter: blur(20px);
+}
+.btn-soumettre{
+    border: 2px solid #faf7f4;
+    font-family: bahnschrift;
+    background-color: #2c36c0;
+    color: #fdfcfc;
+    transition: all 0.5s ease;
+}
+.btn-soumettre:hover{
+    border: 2px solid #fffbf9;
+    font-family: bahnschrift;
+    background-color: #201308;
+    color: #faf6f2;
+}
+.bg-form{
+    border: 0;
+    background-color: #1c056e;
+    box-shadow: 0 1px 2px 1px  #fff;
+}

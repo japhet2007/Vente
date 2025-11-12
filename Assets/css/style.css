@@ -1,0 +1,126 @@
+*{
+    font-family: "orange gummy";
+    /* letter-spacing: 2px; */
+}
+
+/* Sidebar styling */
+#sidebar-wrapper {
+    min-height: 100vh;
+    margin-left: -15rem;
+    transition: margin 0.25s ease-out;
+    width: 15rem;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#sidebar-wrapper .list-group {
+    width: 15rem;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -15rem;
+    }
+}
+
+/* Active menu item styling */
+.list-group-item.active {
+    background-color: #2c36c0 !important;
+    border-color: #2c36c0 !important;
+}
+
+/* Content sections */
+.content-section {
+    padding: 20px;
+    background-color: white;
+    border-radius: 5px;
+    /* box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15); */
+}
+
+/* Card styling */
+/* .card {
+    border: none;
+    border-radius: 0.35rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+} */
+
+.card-header {
+    background-color: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+/* Table styling */
+/* .table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #858796;
+} */
+
+.table th {
+    padding: 0.75rem;
+    vertical-align: top;
+    border-top: 1px solid #e3e6f0;
+    background-color: #f8f9fc;
+}
+.bg-dark{
+    background-color: #181818;
+}
+/* Button styling */
+.btn-primary, .bg-primary {
+    background-color: #2c36c0;
+    border-color: #2c36c0;
+}
+.bg-dark.bg-gradient, .bg-dark, .btn-dark{
+    background: #050505;
+    border: 0;
+}
+
+.btn-primary:hover {
+    background-color: #2c36c0;
+    border-color: #2c36c0;
+}
+
+/* Animation for sidebar toggle */
+.sidebar-collapse {
+    transition: all 0.3s ease;
+}
+
+
+.forte{
+    font-family: forte;
+}
+#previewImage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 3px dashed #ccc;
+    min-height: 300px;
+    display: none;
+}
+#previewImage img{
+    object-fit: cover;
+    max-height: 100%;
+    max-width: 100%;
+    border-radius: 7px;
+}

@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Priorité à /login
+RewriteRule ^login$ login.php [L]
+
+# Rediriger /nom vers index.php?page=nom, sauf si login
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/login$
+RewriteRule ^([a-zA-Z0-9_-]+)$ index.php?page=$1 [QSA,L]
+
+
+

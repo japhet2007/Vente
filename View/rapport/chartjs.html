@@ -1,0 +1,94 @@
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Statistiques des ventes</h2>
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <canvas id="chartVentesPersonnel"></canvas>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <canvas id="chartVentesMois"></canvas>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <canvas id="chartVentesSemaine"></canvas>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <canvas id="chartVentesJour"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fonction pour charger les données et afficher les graphiques
+function loadCharts() {
+    // 1. Ventes par personnel
+    $.get('Controller/VenteController.php?action=statsPersonnel', function(response) {
+        let data = JSON.parse(response);
+        let ctx = document.getElementById('chartVentesPersonnel').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Ventes par personnel',
+                    data: data.values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            }
+        });
+    });
+    // 2. Ventes du mois
+    $.get('Controller/VenteController.php?action=statsMois', function(response) {
+        let data = JSON.parse(response);
+        let ctx = document.getElementById('chartVentesMois').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Ventes du mois',
+                    data: data.values,
+                    backgroundColor: 'rgba(255, 206, 86, 0.6)'
+                }]
+            }
+        });
+    });
+    // 3. Ventes par semaine
+    $.get('Controller/VenteController.php?action=statsSemaine', function(response) {
+        let data = JSON.parse(response);
+        let ctx = document.getElementById('chartVentesSemaine').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Ventes par semaine',
+                    data: data.values,
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)'
+                }]
+            }
+        });
+    });
+    // 4. Ventes par jour
+    $.get('Controller/VenteController.php?action=statsJour', function(response) {
+        let data = JSON.parse(response);
+        let ctx = document.getElementById('chartVentesJour').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Ventes par jour',
+                    data: data.values,
+                    backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                }]
+            }
+        });
+    });
+}
+
+// Rafraîchissement en temps réel toutes les 10 secondes
+setInterval(loadCharts, 10000);
+$(document).ready(loadCharts);
+</script>
